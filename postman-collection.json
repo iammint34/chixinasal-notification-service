@@ -1,0 +1,268 @@
+{
+  "info": {
+    "name": "Chix Inasal Notification Service",
+    "description": "API endpoints for the Chix Inasal notification service",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Contact",
+      "item": [
+        {
+          "name": "Send Contact Message",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Juan Dela Cruz\",\n  \"email\": \"juan@example.com\",\n  \"phone\": \"+63 917 123 4567\",\n  \"subject\": \"general\",\n  \"message\": \"Hello, I have a question about your menu.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/contact",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "contact"]
+            },
+            "description": "Send a contact form message.\n\nSubject enum: `general`, `franchise`, `careers`, `feedback`, `complaint`, `partnership`"
+          }
+        },
+        {
+          "name": "Contact — Validation Error (missing fields)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\",\n  \"email\": \"not-an-email\",\n  \"subject\": \"invalid\",\n  \"message\": \"\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/contact",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "contact"]
+            },
+            "description": "Test validation — should return 400 with error messages."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Franchise",
+      "item": [
+        {
+          "name": "Send Franchise Inquiry — Kiosk",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Maria Santos\",\n  \"email\": \"maria@example.com\",\n  \"phone\": \"+63 918 555 1234\",\n  \"package\": \"Kiosk\",\n  \"location\": \"SM City Cebu, Cebu City\",\n  \"message\": \"Interested in a kiosk franchise near the food court area.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/franchise",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "franchise"]
+            },
+            "description": "Franchise inquiry for Kiosk package.\n\nPackage enum: `Kiosk`, `Standard`, `Premium`"
+          }
+        },
+        {
+          "name": "Send Franchise Inquiry — Standard",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Carlos Reyes\",\n  \"email\": \"carlos@example.com\",\n  \"package\": \"Standard\",\n  \"location\": \"Davao City, Davao del Sur\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/franchise",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "franchise"]
+            },
+            "description": "Franchise inquiry for Standard package — phone and message are optional."
+          }
+        },
+        {
+          "name": "Send Franchise Inquiry — Premium",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Ana Garcia\",\n  \"email\": \"ana@example.com\",\n  \"phone\": \"+63 919 888 7777\",\n  \"package\": \"Premium\",\n  \"location\": \"BGC, Taguig City\",\n  \"message\": \"Looking to open a flagship store in a high-traffic area.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/franchise",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "franchise"]
+            },
+            "description": "Franchise inquiry for Premium package."
+          }
+        },
+        {
+          "name": "Franchise — Validation Error (invalid package)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test User\",\n  \"email\": \"test@example.com\",\n  \"package\": \"InvalidPackage\",\n  \"location\": \"Manila\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/franchise",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "franchise"]
+            },
+            "description": "Test validation — invalid package value should return 400."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Careers",
+      "item": [
+        {
+          "name": "Submit Application (with resume)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "name",
+                  "value": "Juan Dela Cruz",
+                  "type": "text"
+                },
+                {
+                  "key": "email",
+                  "value": "juan@example.com",
+                  "type": "text"
+                },
+                {
+                  "key": "phone",
+                  "value": "+63 917 123 4567",
+                  "type": "text"
+                },
+                {
+                  "key": "position",
+                  "value": "Branch Manager",
+                  "type": "text"
+                },
+                {
+                  "key": "message",
+                  "value": "I have 5 years of restaurant management experience.",
+                  "type": "text"
+                },
+                {
+                  "key": "resume",
+                  "type": "file",
+                  "src": "",
+                  "description": "Select a PDF, DOC, or DOCX file (max 5MB)"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/careers",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "careers"]
+            },
+            "description": "Submit a career application with resume file upload.\n\nContent-Type is multipart/form-data (set automatically by Postman).\n\nAccepted file types: PDF, DOC, DOCX (max 5MB).\n\n**Note:** Select a file for the `resume` field before sending."
+          }
+        },
+        {
+          "name": "Submit Application (no resume)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "name",
+                  "value": "Maria Santos",
+                  "type": "text"
+                },
+                {
+                  "key": "email",
+                  "value": "maria@example.com",
+                  "type": "text"
+                },
+                {
+                  "key": "position",
+                  "value": "Service Crew",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/careers",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "careers"]
+            },
+            "description": "Submit application without resume — phone and message are optional."
+          }
+        },
+        {
+          "name": "Careers — Validation Error (missing required fields)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "email",
+                  "value": "not-an-email",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/careers",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "careers"]
+            },
+            "description": "Test validation — missing name, position, and invalid email should return 400."
+          }
+        }
+      ]
+    }
+  ]
+}
